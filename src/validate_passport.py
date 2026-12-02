@@ -33,8 +33,11 @@ def main_constituent_rules(cement_type):
         return set(), [], 0
     if cement_type.startswith("CEM II/"):
         cls, letter = cement_type[len("CEM II/"):].split("-", 1)
-        if letter == "M":  # Portland-composite: two or more main constituents besides clinker
-            return set(_ALL_MAIN), [(set(_ALL_MAIN), 12, 20) if cls == "A" else (set(_ALL_MAIN), 21, 35)], 2
+        if letter == "M":  # Portland-composite. Silica fume at most 10 % (Table 1, footnote b). The minimum of
+            # two main constituents besides clinker is this pilot's interpretation: EN 197-1 does not state a
+            # number, but gives a separate CEM II type for each single main constituent.
+            return set(_ALL_MAIN), [(set(_ALL_MAIN), 12, 20) if cls == "A" else (set(_ALL_MAIN), 21, 35),
+                                    ({"D"}, 0, 10)], 2
         if letter == "D":
             return {"D"}, [({"D"}, 6, 10)], 1
         return {letter}, [({letter}, 6, 20) if cls == "A" else ({letter}, 21, 35)], 1
@@ -103,9 +106,11 @@ def validate_record(record, schema=None):
                                      f"main constituent '{code}' is not allowed in {ctype} (EN 197-1, Table 1)"))
             distinct = {c.get("en197Constituent") for c in mains} & allowed
             if len(distinct) < min_distinct:
+                source = ("pilot interpretation of EN 197-1, Table 1" if ctype.endswith("-M")
+                          else "EN 197-1, Table 1")
                 problems.append(("composition.constituents",
                                  f"{ctype} requires at least {min_distinct} different main constituents besides "
-                                 f"clinker; found {len(distinct)} (EN 197-1, Table 1)"))
+                                 f"clinker; found {len(distinct)} ({source})"))
             nucleus = sum(c["massPercent"] for c in items
                           if c.get("role") not in ("calciumSulfate", "additive")) if shares_ok else 0
             if nucleus > 0:

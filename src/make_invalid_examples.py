@@ -109,7 +109,7 @@ CASES = [
      "main constituent LL (limestone) declared in a CEM II/B-V cement, whose main constituent is V (EN 197-1, Table 1)",
      "composition.constituents.1.en197Constituent"),
     ("21-composite-cement-with-one-main-constituent", _cem_ii_b_m_single,
-     "CEM II/B-M declared with only one main constituent besides clinker (two or more required, EN 197-1, Table 1)",
+     "CEM II/B-M declared with only one main constituent besides clinker (two or more required; pilot interpretation of EN 197-1, Table 1)",
      "composition.constituents"),
     ("22-cem-v-slag-share-too-low", _cem_v_a_low_slag,
      "CEM V/A with blast-furnace slag at 10.5 % of the main and minor constituents (18-30 % required, EN 197-1, Table 1)",

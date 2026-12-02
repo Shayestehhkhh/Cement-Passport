@@ -1,0 +1,78 @@
+B0/B1/DCP comparison - Python 3.13.18, Linux x86_64
+Records: 1 valid, 22 invalid (one deliberate defect each); median of 50 runs per record
+
+Variant   Invalid rejected   At expected field  Valid accepted  Median ms/record
+B0                 0 of 22             0 of 22             yes             0.000
+B1                 4 of 22             3 of 22             yes             0.461
+DCP               22 of 22            22 of 22             yes             1.368
+
+Per record:
+B0   valid  accepted
+B0   01     accepted
+B0   02     accepted
+B0   03     accepted
+B0   04     accepted
+B0   05     accepted
+B0   06     accepted
+B0   07     accepted
+B0   08     accepted
+B0   09     accepted
+B0   10     accepted
+B0   11     accepted
+B0   12     accepted
+B0   13     accepted
+B0   14     accepted
+B0   15     accepted
+B0   16     accepted
+B0   17     accepted
+B0   18     accepted
+B0   19     accepted
+B0   20     accepted
+B0   21     accepted
+B0   22     accepted
+B1   valid  accepted
+B1   01     accepted
+B1   02     accepted
+B1   03     accepted
+B1   04     accepted
+B1   05     accepted
+B1   06     accepted
+B1   07     accepted
+B1   08     rejected at other field(s) -> lcaIndicators.indicatorsPerModule.7
+B1   09     rejected at expected field
+B1   10     accepted
+B1   11     accepted
+B1   12     accepted
+B1   13     accepted
+B1   14     accepted
+B1   15     accepted
+B1   16     accepted
+B1   17     accepted
+B1   18     rejected at expected field
+B1   19     rejected at expected field
+B1   20     accepted
+B1   21     accepted
+B1   22     accepted
+DCP  valid  accepted
+DCP  01     rejected at expected field
+DCP  02     rejected at expected field
+DCP  03     rejected at expected field
+DCP  04     rejected at expected field
+DCP  05     rejected at expected field
+DCP  06     rejected at expected field
+DCP  07     rejected at expected field
+DCP  08     rejected at expected field
+DCP  09     rejected at expected field
+DCP  10     rejected at expected field
+DCP  11     rejected at expected field
+DCP  12     rejected at expected field
+DCP  13     rejected at expected field
+DCP  14     rejected at expected field
+DCP  15     rejected at expected field
+DCP  16     rejected at expected field
+DCP  17     rejected at expected field
+DCP  18     rejected at expected field
+DCP  19     rejected at expected field
+DCP  20     rejected at expected field
+DCP  21     rejected at expected field
+DCP  22     rejected at expected field

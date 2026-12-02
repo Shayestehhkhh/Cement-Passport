@@ -80,7 +80,7 @@
     "expectedErrorLocation": "composition.constituents.1.en197Constituent"
   },
   "21-composite-cement-with-one-main-constituent.json": {
-    "expectedRejectionReason": "CEM II/B-M declared with only one main constituent besides clinker (two or more required, EN 197-1, Table 1)",
+    "expectedRejectionReason": "CEM II/B-M declared with only one main constituent besides clinker (two or more required; pilot interpretation of EN 197-1, Table 1)",
     "expectedErrorLocation": "composition.constituents"
   },
   "22-cem-v-slag-share-too-low.json": {

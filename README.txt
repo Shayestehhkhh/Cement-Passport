@@ -33,7 +33,7 @@ Contents
 | Path | Part of the framework | What it is |
 |---|---|---|
 | model/CementPassport.ttl | Semantic model (TTL) | SAMM 2.1.0 aspect model of the DCP (Turtle) |
-| schema/dcp-batch.schema.json | Validation schema | Validation rules of the DCP (JSON Schema draft-07) |
+| schema/dcp-batch.schema.json | Validation schema | Validation rules of the DCP (JSON Schema draft-07); every field has a description |
 | schema/listing1_excerpt.json | Validation schema | Abridged excerpt of the schema for print (tested to be an exact subset of the full schema) |
 | examples/batch-valid.json | – | One synthetic batch record that passes |
 | examples/invalid/*.json | – | 22 synthetic records, each made by changing one value of the valid record; they must be rejected (one change can break more than one rule) |
@@ -46,10 +46,11 @@ Contents
 | src/passport_report.py | Role-dependent views | Role-dependent views (public / engineer / auditor) |
 | src/simulate_a3_update.py | Proposed MQTT component | Offline simulation: message → validation → record |
 | src/run_pilot.py | – | Runs all steps and writes output/pilot_run_log.txt |
+| src/compare_baselines.py | Validation schema | Compares the DCP rules with two baselines (B0: no validation; B1: structural schema derived from the DCP schema) on the valid and the 22 invalid records; writes output/baseline_comparison.txt |
 | src/make_invalid_examples.py | – | Re-creates the invalid records from the valid one |
 | tests/test_pilot.py | – | 21 automated tests. Cross-layer tests check that the TTL model and the schema have the same field names, the same required/optional fields and the same allowed values (they do not compare data types or numeric limits), and that the AsyncAPI message equals the message schema used by the simulation |
 | data/platform_comparison_table7.csv | Platform benchmarking | Comparison of 16 passport data categories across four battery passport platforms, as used in the manuscript |
-| output/ | – | Results of the pilot run included in this release: log, both QR codes, passport page passport_DCP-EX-2026-000123.html, updated record |
+| output/ | – | Results of the pilot run included in this release: log, both QR codes, passport page passport_DCP-EX-2026-000123.html, updated record, baseline comparison (baseline_comparison.txt) |
 
 Quick start
 
@@ -62,6 +63,7 @@ bash
 pip install -r requirements.txt
 python src/run_pilot.py                      # full pilot, writes output/pilot_run_log.txt
 python -m unittest discover -s tests -v      # automated tests
+python src/compare_baselines.py              # B0/B1/DCP comparison, writes output/baseline_comparison.txt
 python src/validate_passport.py examples/batch-valid.json examples/invalid/*.json
 python src/passport_report.py examples/batch-valid.json engineer
 
@@ -81,7 +83,8 @@ pilot, not requirements of any standard.
 | strengthClass restricted to 32.5L … 52.5R; L classes only for CEM III | EN 197-1:2011, Table 3 |
 | Early and 28-day strength both required; 28-day strength within the limits of the class; early strength given at the age specified for the class and above its minimum | EN 197-1:2011, Table 3 |
 | Each clinker, main or minor additional constituent carries its EN 197-1 code (K, S, D, P, Q, V, W, T, L, LL); main constituents must match the cement type (e.g. V for CEM II/B-V; S and P/Q/V for CEM V) | EN 197-1:2011, Table 1 |
-| Share of each group of main constituents within the range of the cement type (e.g. V 21–35 % in CEM II/B-V; S and P/Q/V each 18–30 % in CEM V/A); at least two different main constituents in CEM II/A-M and CEM II/B-M; silica fume at most 10 %; minor additional constituents at most 5 % (all in % of main + minor constituents) | EN 197-1:2011, Table 1 and its footnotes |
+| Share of each group of main constituents within the range of the cement type (e.g. V 21–35 % in CEM II/B-V; S and P/Q/V each 18–30 % in CEM V/A); silica fume at most 10 %; minor additional constituents at most 5 % (all in % of main + minor constituents) | EN 197-1:2011, Table 1 and its footnotes |
+| At least two different main constituents besides clinker in CEM II/A-M and CEM II/B-M | this pilot (interpretation of EN 197-1:2011, Table 1, which states no number but gives a separate CEM II type for each single main constituent) |
 | solubleChromiumVI ≤ 2 mg/kg (0.0002 % of total dry weight of cement) | REACH, Regulation (EC) No 1907/2006, Annex XVII, entry 47 |
 | Indicators per module A1, A2, A3 (or A1-A3), C1–C4; GWP-total, PERT, PENRT | EN 15804:2012+A2:2019 |
 | All three indicators required for every module listed | this pilot |
@@ -95,9 +98,28 @@ pilot, not requirements of any standard.
 | Role-to-field assignment of the views | this pilot |
 | Constituent shares sum to 100 %; clinkerRatio consistent with the constituents (±0.5 percentage points) | this pilot (arithmetic consistency) |
 
-The numerical limits of EN 197-1 were entered by hand; users should check them against their own copy of
-EN 197-1. In particular check: the early-strength age used for class 52.5L (2 days) and the S and P/Q/V ranges used
-for CEM V/B (31–49 %).
+The numerical limits of EN 197-1 were entered by hand and were checked against EN 197-1:2011, Tables 1 and 3;
+users should check them against their own copy of EN 197-1.
+
+Baseline comparison (B0 / B1 / DCP)
+
+src/compare_baselines.py checks the valid record and the 22 invalid records three times:
+
+* B0 - no validation: every record is accepted.
+* B1 - structural schema: the DCP schema reduced to its structure (nesting, data types, required fields
+  and allowed properties), with every value-level constraint removed (enum, const, minimum, maximum,
+  pattern, format, minLength, minItems, if/then/else, allOf, not, ...). B1 is derived automatically from
+  schema/dcp-batch.schema.json.
+* DCP - the full validator of this pilot (src/validate_passport.py).
+
+Result of this release: B0 rejects 0 of the 22 invalid records; B1 rejects 4 (3 at the expected field:
+records 09, 18 and 19, each with a missing required field; record 08 at another field); DCP rejects all 22
+at the expected field. All three accept the valid record.
+
+The invalid records were constructed together with the rules, so the comparison shows that the rules work
+as specified, not how often such defects occur in practice. B0 and B1 are simple baselines and do not
+represent the state of the art. With a single valid record, no false-positive rate can be estimated.
+Execution times depend on the computer and are indicative only.
 
 Verification performed for this release
 

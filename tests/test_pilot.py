@@ -63,6 +63,7 @@ class SchemaTests(unittest.TestCase):
         rejected = [record("CEM II/B-M", 70, [("V", 30)]),                 # only one main constituent
                     record("CEM V/A", 50, [("S", 10), ("V", 40)]),         # slag below 18 %
                     record("CEM IV/A", 75, [("D", 15), ("P", 10)]),        # silica fume above 10 %
+                    record("CEM II/B-M", 70, [("D", 15), ("V", 15)]),      # silica fume above 10 %
                     record("CEM II/A-V", 88, [("V", 4)], minor=8),         # minor constituents above 5 %
                     record("CEM II/A-V", 94, [("V", 1)], minor=5)]         # V below 6 %
         for rec in accepted:

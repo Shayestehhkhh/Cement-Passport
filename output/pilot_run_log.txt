@@ -50,8 +50,8 @@ Python 3.13.18, jsonschema 4.26.0, qrcode 8.2
             - composition.constituents.1.en197Constituent: main constituent 'LL' is not allowed in CEM II/B-V (EN 197-1, Table 1)
             - composition.constituents: CEM II/B-V requires at least 1 different main constituents besides clinker; found 0 (EN 197-1, Table 1)
             - composition.constituents: V is 0.0 % of the main and minor constituents; CEM II/B-V requires 21-35 % (EN 197-1, Table 1)
-  REJECTED  invalid/21-composite-cement-with-one-main-constituent.json  (expected: CEM II/B-M declared with only one main constituent besides clinker (two or more required, EN 197-1, Table 1)) -> as expected
-            - composition.constituents: CEM II/B-M requires at least 2 different main constituents besides clinker; found 1 (EN 197-1, Table 1)
+  REJECTED  invalid/21-composite-cement-with-one-main-constituent.json  (expected: CEM II/B-M declared with only one main constituent besides clinker (two or more required; pilot interpretation of EN 197-1, Table 1)) -> as expected
+            - composition.constituents: CEM II/B-M requires at least 2 different main constituents besides clinker; found 1 (pilot interpretation of EN 197-1, Table 1)
   REJECTED  invalid/22-cem-v-slag-share-too-low.json  (expected: CEM V/A with blast-furnace slag at 10.5 % of the main and minor constituents (18-30 % required, EN 197-1, Table 1)) -> as expected
             - composition.constituents: S is 10.5 % of the main and minor constituents; CEM V/A requires 18-30 % (EN 197-1, Table 1)
             - composition.constituents: P/Q/V is 39.5 % of the main and minor constituents; CEM V/A requires 18-30 % (EN 197-1, Table 1)

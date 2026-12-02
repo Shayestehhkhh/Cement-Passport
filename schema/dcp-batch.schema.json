@@ -37,19 +37,23 @@
       "properties": {
         "manufacturerID": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Identifier of the cement manufacturer."
         },
         "plantLocation": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Location of the cement plant."
         },
         "productSKU": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "Stock keeping unit of the cement product."
         },
         "manufacturingDate": {
           "type": "string",
-          "format": "date"
+          "format": "date",
+          "description": "Date of manufacture of the batch (format: date, YYYY-MM-DD)."
         },
         "quarryLocation": {
           "type": "object",
@@ -62,16 +66,20 @@
             "latitude": {
               "type": "number",
               "minimum": -90,
-              "maximum": 90
+              "maximum": 90,
+              "description": "Latitude in decimal degrees, -90 to 90 (WGS 84)."
             },
             "longitude": {
               "type": "number",
               "minimum": -180,
-              "maximum": 180
+              "maximum": 180,
+              "description": "Longitude in decimal degrees, -180 to 180 (WGS 84)."
             }
-          }
+          },
+          "description": "Geographic coordinates of the quarry of origin (WGS 84)."
         }
-      }
+      },
+      "description": "Administrative data of the batch: manufacturer, plant, product, manufacturing date and quarry location."
     },
     "composition": {
       "type": "object",
@@ -84,10 +92,12 @@
       ],
       "properties": {
         "cementType": {
-          "$ref": "#/definitions/cementTypeEN197_1"
+          "$ref": "#/definitions/cementTypeEN197_1",
+          "description": "Product notation of the common cement (EN 197-1, Table 1)."
         },
         "strengthClass": {
-          "$ref": "#/definitions/strengthClassEN197_1"
+          "$ref": "#/definitions/strengthClassEN197_1",
+          "description": "Strength class (EN 197-1, Table 3)."
         },
         "clinkerRatio": {
           "type": "number",
@@ -109,7 +119,8 @@
             ],
             "properties": {
               "name": {
-                "type": "string"
+                "type": "string",
+                "description": "Name of the constituent."
               },
               "role": {
                 "enum": [
@@ -118,7 +129,8 @@
                   "minorAdditionalConstituent",
                   "calciumSulfate",
                   "additive"
-                ]
+                ],
+                "description": "Role of the constituent: clinker, main constituent, minor additional constituent, calcium sulfate or additive."
               },
               "en197Constituent": {
                 "enum": [
@@ -137,12 +149,14 @@
               },
               "casNumber": {
                 "type": "string",
-                "pattern": "^\\d{2,7}-\\d{2}-\\d$"
+                "pattern": "^\\d{2,7}-\\d{2}-\\d$",
+                "description": "Chemical Abstracts Service (CAS) Registry Number."
               },
               "massPercent": {
                 "type": "number",
                 "minimum": 0,
-                "maximum": 100
+                "maximum": 100,
+                "description": "Share of the constituent in % by mass of the cement."
               }
             },
             "allOf": [
@@ -218,7 +232,8 @@
                 }
               }
             ]
-          }
+          },
+          "description": "Constituents of the cement (at least one), each with name, role, CAS number and mass share."
         }
       },
       "allOf": [
@@ -681,7 +696,8 @@
             }
           }
         }
-      ]
+      ],
+      "description": "Composition of the cement: cement type, strength class, clinker ratio and constituents (EN 197-1)."
     },
     "strength": {
       "type": "object",
@@ -703,21 +719,24 @@
               "enum": [
                 2,
                 7
-              ]
+              ],
+              "description": "Age of the early-strength test in days (2 or 7, depending on the strength class)."
             },
             "value": {
               "type": "number",
               "minimum": 0,
               "description": "Early compressive strength in MPa."
             }
-          }
+          },
+          "description": "Early compressive strength at the age specified for the strength class (2 or 7 days, EN 197-1, Table 3)."
         },
         "standardStrength28Days": {
           "type": "number",
           "minimum": 0,
           "description": "Standard (28-day) compressive strength in MPa."
         }
-      }
+      },
+      "description": "Compressive strength of the batch: early strength and standard (28-day) strength (EN 197-1, Table 3)."
     },
     "safety": {
       "type": "object",
@@ -734,9 +753,11 @@
         },
         "safetyDataSheet": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "description": "URI of the safety data sheet."
         }
-      }
+      },
+      "description": "Safety data of the batch."
     },
     "energySourceType": {
       "enum": [
@@ -744,7 +765,8 @@
         "Alternative",
         "Renewable",
         "Mixed"
-      ]
+      ],
+      "description": "Energy source type (controlled vocabulary of this pilot: Fossil, Alternative, Renewable, Mixed)."
     },
     "lcaIndicators": {
       "type": "object",
@@ -763,22 +785,27 @@
           "minItems": 1,
           "items": {
             "$ref": "#/definitions/moduleIndicators"
-          }
+          },
+          "description": "Indicators per EN 15804 information module; pattern analogous to the carbon footprint per lifecycle stage of the Battery Pass data model."
         }
-      }
+      },
+      "description": "LCA indicators of the batch per declared unit, by EN 15804 information module."
     },
     "endOfLife": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "recyclabilityStatus": {
-          "type": "string"
+          "type": "string",
+          "description": "Recyclability status of the cement at end of life (Stage C)."
         },
         "deconstructionInformationURI": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "description": "URI of deconstruction information (Stage C)."
         }
-      }
+      },
+      "description": "End-of-life information of the batch (Stage C)."
     }
   },
   "allOf": [
@@ -1282,7 +1309,8 @@
         },
         "lastUpdated": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "description": "Date and time of the last update of the module values (format: date-time)."
         }
       }
     }
