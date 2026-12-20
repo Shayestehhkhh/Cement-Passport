@@ -1,78 +1,139 @@
 B0/B1/DCP comparison - Python 3.13.18, Linux x86_64
-Records: 1 valid, 22 invalid (one deliberate defect each); median of 50 runs per record
+Records: 22 invalid (one deliberate defect each, examples/invalid); 9 valid (examples/batch-valid.json and examples/valid); 6 at a limit and 6 just beyond it (examples/boundary)
+Must be rejected: 28; must be accepted: 15; median of 50 runs per record
 
-Variant   Invalid rejected   At expected field  Valid accepted  Median ms/record
-B0                 0 of 22             0 of 22             yes             0.000
-B1                 4 of 22             3 of 22             yes             0.461
-DCP               22 of 22            22 of 22             yes             1.368
+Variant   Invalid rejected  At expected field  Beyond limit rejected  At expected field      Detection rate  False positives  FP rate  Median ms/record
+B0                 0 of 22            0 of 22                 0 of 6             0 of 6       0 of 28 (0 %)          0 of 15      0 %             0.000
+B1                 4 of 22            3 of 22                 0 of 6             0 of 6      4 of 28 (14 %)          0 of 15      0 %             0.354
+DCP               22 of 22           22 of 22                 6 of 6             6 of 6    28 of 28 (100 %)          0 of 15      0 %             1.052
 
 Per record:
-B0   valid  accepted
-B0   01     accepted
-B0   02     accepted
-B0   03     accepted
-B0   04     accepted
-B0   05     accepted
-B0   06     accepted
-B0   07     accepted
-B0   08     accepted
-B0   09     accepted
-B0   10     accepted
-B0   11     accepted
-B0   12     accepted
-B0   13     accepted
-B0   14     accepted
-B0   15     accepted
-B0   16     accepted
-B0   17     accepted
-B0   18     accepted
-B0   19     accepted
-B0   20     accepted
-B0   21     accepted
-B0   22     accepted
-B1   valid  accepted
-B1   01     accepted
-B1   02     accepted
-B1   03     accepted
-B1   04     accepted
-B1   05     accepted
-B1   06     accepted
-B1   07     accepted
-B1   08     rejected at other field(s) -> lcaIndicators.indicatorsPerModule.7
-B1   09     rejected at expected field
-B1   10     accepted
-B1   11     accepted
-B1   12     accepted
-B1   13     accepted
-B1   14     accepted
-B1   15     accepted
-B1   16     accepted
-B1   17     accepted
-B1   18     rejected at expected field
-B1   19     rejected at expected field
-B1   20     accepted
-B1   21     accepted
-B1   22     accepted
-DCP  valid  accepted
-DCP  01     rejected at expected field
-DCP  02     rejected at expected field
-DCP  03     rejected at expected field
-DCP  04     rejected at expected field
-DCP  05     rejected at expected field
-DCP  06     rejected at expected field
-DCP  07     rejected at expected field
-DCP  08     rejected at expected field
-DCP  09     rejected at expected field
-DCP  10     rejected at expected field
-DCP  11     rejected at expected field
-DCP  12     rejected at expected field
-DCP  13     rejected at expected field
-DCP  14     rejected at expected field
-DCP  15     rejected at expected field
-DCP  16     rejected at expected field
-DCP  17     rejected at expected field
-DCP  18     rejected at expected field
-DCP  19     rejected at expected field
-DCP  20     rejected at expected field
-DCP  21     rejected at expected field
-DCP  22     rejected at expected field
+B0   valid  must be accepted: accepted
+B0   01     must be rejected: accepted
+B0   02     must be rejected: accepted
+B0   03     must be rejected: accepted
+B0   04     must be rejected: accepted
+B0   05     must be rejected: accepted
+B0   06     must be rejected: accepted
+B0   07     must be rejected: accepted
+B0   08     must be rejected: accepted
+B0   09     must be rejected: accepted
+B0   10     must be rejected: accepted
+B0   11     must be rejected: accepted
+B0   12     must be rejected: accepted
+B0   13     must be rejected: accepted
+B0   14     must be rejected: accepted
+B0   15     must be rejected: accepted
+B0   16     must be rejected: accepted
+B0   17     must be rejected: accepted
+B0   18     must be rejected: accepted
+B0   19     must be rejected: accepted
+B0   20     must be rejected: accepted
+B0   21     must be rejected: accepted
+B0   22     must be rejected: accepted
+B0   B01    must be accepted: accepted
+B0   B02    must be rejected: accepted
+B0   B03    must be accepted: accepted
+B0   B04    must be rejected: accepted
+B0   B05    must be accepted: accepted
+B0   B06    must be rejected: accepted
+B0   B07    must be accepted: accepted
+B0   B08    must be rejected: accepted
+B0   B09    must be accepted: accepted
+B0   B10    must be rejected: accepted
+B0   B11    must be accepted: accepted
+B0   B12    must be rejected: accepted
+B0   V01    must be accepted: accepted
+B0   V02    must be accepted: accepted
+B0   V03    must be accepted: accepted
+B0   V04    must be accepted: accepted
+B0   V05    must be accepted: accepted
+B0   V06    must be accepted: accepted
+B0   V07    must be accepted: accepted
+B0   V08    must be accepted: accepted
+B1   valid  must be accepted: accepted
+B1   01     must be rejected: accepted
+B1   02     must be rejected: accepted
+B1   03     must be rejected: accepted
+B1   04     must be rejected: accepted
+B1   05     must be rejected: accepted
+B1   06     must be rejected: accepted
+B1   07     must be rejected: accepted
+B1   08     must be rejected: rejected at other field(s) -> lcaIndicators.indicatorsPerModule.7
+B1   09     must be rejected: rejected at expected field
+B1   10     must be rejected: accepted
+B1   11     must be rejected: accepted
+B1   12     must be rejected: accepted
+B1   13     must be rejected: accepted
+B1   14     must be rejected: accepted
+B1   15     must be rejected: accepted
+B1   16     must be rejected: accepted
+B1   17     must be rejected: accepted
+B1   18     must be rejected: rejected at expected field
+B1   19     must be rejected: rejected at expected field
+B1   20     must be rejected: accepted
+B1   21     must be rejected: accepted
+B1   22     must be rejected: accepted
+B1   B01    must be accepted: accepted
+B1   B02    must be rejected: accepted
+B1   B03    must be accepted: accepted
+B1   B04    must be rejected: accepted
+B1   B05    must be accepted: accepted
+B1   B06    must be rejected: accepted
+B1   B07    must be accepted: accepted
+B1   B08    must be rejected: accepted
+B1   B09    must be accepted: accepted
+B1   B10    must be rejected: accepted
+B1   B11    must be accepted: accepted
+B1   B12    must be rejected: accepted
+B1   V01    must be accepted: accepted
+B1   V02    must be accepted: accepted
+B1   V03    must be accepted: accepted
+B1   V04    must be accepted: accepted
+B1   V05    must be accepted: accepted
+B1   V06    must be accepted: accepted
+B1   V07    must be accepted: accepted
+B1   V08    must be accepted: accepted
+DCP  valid  must be accepted: accepted
+DCP  01     must be rejected: rejected at expected field
+DCP  02     must be rejected: rejected at expected field
+DCP  03     must be rejected: rejected at expected field
+DCP  04     must be rejected: rejected at expected field
+DCP  05     must be rejected: rejected at expected field
+DCP  06     must be rejected: rejected at expected field
+DCP  07     must be rejected: rejected at expected field
+DCP  08     must be rejected: rejected at expected field
+DCP  09     must be rejected: rejected at expected field
+DCP  10     must be rejected: rejected at expected field
+DCP  11     must be rejected: rejected at expected field
+DCP  12     must be rejected: rejected at expected field
+DCP  13     must be rejected: rejected at expected field
+DCP  14     must be rejected: rejected at expected field
+DCP  15     must be rejected: rejected at expected field
+DCP  16     must be rejected: rejected at expected field
+DCP  17     must be rejected: rejected at expected field
+DCP  18     must be rejected: rejected at expected field
+DCP  19     must be rejected: rejected at expected field
+DCP  20     must be rejected: rejected at expected field
+DCP  21     must be rejected: rejected at expected field
+DCP  22     must be rejected: rejected at expected field
+DCP  B01    must be accepted: accepted
+DCP  B02    must be rejected: rejected at expected field
+DCP  B03    must be accepted: accepted
+DCP  B04    must be rejected: rejected at expected field
+DCP  B05    must be accepted: accepted
+DCP  B06    must be rejected: rejected at expected field
+DCP  B07    must be accepted: accepted
+DCP  B08    must be rejected: rejected at expected field
+DCP  B09    must be accepted: accepted
+DCP  B10    must be rejected: rejected at expected field
+DCP  B11    must be accepted: accepted
+DCP  B12    must be rejected: rejected at expected field
+DCP  V01    must be accepted: accepted
+DCP  V02    must be accepted: accepted
+DCP  V03    must be accepted: accepted
+DCP  V04    must be accepted: accepted
+DCP  V05    must be accepted: accepted
+DCP  V06    must be accepted: accepted
+DCP  V07    must be accepted: accepted
+DCP  V08    must be accepted: accepted

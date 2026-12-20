@@ -38,6 +38,9 @@ shows the specified data structure can be expressed in machine-readable form and
 | `examples/batch-valid.json` | – | One synthetic batch record that passes |
 | `examples/invalid/*.json` | – | 22 synthetic records, each made by changing one value of the valid record; they must be rejected (one change can break more than one rule) |
 | `examples/expected_rejections.json` | – | For each invalid record: the change made and the field at which an error must be reported |
+| `examples/valid/*.json` | – | 8 synthetic records of different cement types and strength classes, specified from EN 197-1 and REACH with every value inside the limits; they must be accepted |
+| `examples/boundary/*.json` | – | 12 synthetic records: 6 with a value exactly at a limit of EN 197-1 or REACH (they must be accepted) and 6 with the value just beyond that limit (they must be rejected) |
+| `examples/expected_outcomes_valid_boundary.json` | – | For each valid and boundary record: the clause, the expected outcome and, for the records that must be rejected, the field at which an error must be reported; the outcomes were fixed from the clauses before the validators were run |
 | `api/dcp-asyncapi.yaml` | Proposed MQTT component | AsyncAPI 3.0 description of the A3 update message |
 | `src/validate_passport.py` | Validation schema | Validates records against the schema (+ checks JSON Schema cannot express) |
 | `src/generate_qr.py` | QR data carrier | Design QR (passport URI only) and a demonstration QR with a readable text summary that any phone shows offline |
@@ -46,9 +49,10 @@ shows the specified data structure can be expressed in machine-readable form and
 | `src/passport_report.py` | Role-dependent views | Role-dependent views (public / engineer / auditor) |
 | `src/simulate_a3_update.py` | Proposed MQTT component | Offline simulation: message → validation → record |
 | `src/run_pilot.py` | – | Runs all steps and writes `output/pilot_run_log.txt` |
-| `src/compare_baselines.py` | Validation schema | Compares the DCP rules with two baselines (B0: no validation; B1: structural schema derived from the DCP schema) on the valid and the 22 invalid records; writes `output/baseline_comparison.txt` |
+| `src/compare_baselines.py` | Validation schema | Compares the DCP rules with two baselines (B0: no validation; B1: structural schema derived from the DCP schema) on all 43 records and reports detection and false-positive rates; writes `output/baseline_comparison.txt` |
 | `src/make_invalid_examples.py` | – | Re-creates the invalid records from the valid one |
-| `tests/test_pilot.py` | – | 21 automated tests. Cross-layer tests check that the TTL model and the schema have the same field names, the same required/optional fields and the same allowed values (they do not compare data types or numeric limits), and that the AsyncAPI message equals the message schema used by the simulation |
+| `src/make_valid_boundary_examples.py` | – | Re-creates the valid and boundary records from the valid one, with the clause and expected outcome of each record |
+| `tests/test_pilot.py` | – | 23 automated tests. Cross-layer tests check that the TTL model and the schema have the same field names, the same required/optional fields and the same allowed values (they do not compare data types or numeric limits), and that the AsyncAPI message equals the message schema used by the simulation |
 | `data/platform_comparison_table7.csv` | Platform benchmarking | Comparison of 16 passport data categories across four battery passport platforms, as used in the manuscript |
 | `output/` | – | Results of the pilot run included in this release: log, both QR codes, passport page `passport_DCP-EX-2026-000123.html`, updated record, baseline comparison (`baseline_comparison.txt`) |
 
@@ -83,7 +87,7 @@ pilot, not requirements of any standard.
 | `strengthClass` restricted to 32.5L … 52.5R; L classes only for CEM III | EN 197-1:2011, Table 3 |
 | Early and 28-day strength both required; 28-day strength within the limits of the class; early strength given at the age specified for the class and above its minimum | EN 197-1:2011, Table 3 |
 | Each clinker, main or minor additional constituent carries its EN 197-1 code (K, S, D, P, Q, V, W, T, L, LL); main constituents must match the cement type (e.g. V for CEM II/B-V; S and P/Q/V for CEM V) | EN 197-1:2011, Table 1 |
-| Share of each group of main constituents within the range of the cement type (e.g. V 21–35 % in CEM II/B-V; S and P/Q/V each 18–30 % in CEM V/A); silica fume at most 10 %; minor additional constituents at most 5 % (all in % of main + minor constituents) | EN 197-1:2011, Table 1 and its footnotes |
+| Share of each group of main constituents within the range of the cement type (e.g. V 21–35 % in CEM II/B-V; S and P/Q/V each 18–30 % in CEM V/A); silica fume at most 10 %; minor additional constituents at most 5 % (all in % of main + minor constituents; shares are rounded to one decimal before the comparison) | EN 197-1:2011, Table 1 and its footnotes |
 | At least two different main constituents besides clinker in CEM II/A-M and CEM II/B-M | this pilot (interpretation of EN 197-1:2011, Table 1, which states no number but gives a separate CEM II type for each single main constituent) |
 | `solubleChromiumVI` ≤ 2 mg/kg (0.0002 % of total dry weight of cement) | REACH, Regulation (EC) No 1907/2006, Annex XVII, entry 47 |
 | Indicators per module A1, A2, A3 (or A1-A3), C1–C4; GWP-total, PERT, PENRT | EN 15804:2012+A2:2019 |
@@ -103,7 +107,8 @@ users should check them against their own copy of EN 197-1.
 
 ## Baseline comparison (B0 / B1 / DCP)
 
-`src/compare_baselines.py` checks the valid record and the 22 invalid records three times:
+`src/compare_baselines.py` checks 43 records three times: the valid record, the 22 invalid records, the 8 valid
+records and the 12 boundary records:
 
 * **B0** - no validation: every record is accepted.
 * **B1** - structural schema: the DCP schema reduced to its structure (nesting, data types, required fields
@@ -114,12 +119,17 @@ users should check them against their own copy of EN 197-1.
 
 Result of this release: B0 rejects 0 of the 22 invalid records; B1 rejects 4 (3 at the expected field:
 records 09, 18 and 19, each with a missing required field; record 08 at another field); DCP rejects all 22
-at the expected field. All three accept the valid record.
+at the expected field. Of the 6 boundary records beyond a limit, B0 and B1 reject none and DCP rejects all 6
+at the expected field, so the detection rates are 0 of 28 (B0), 4 of 28 (B1) and 28 of 28 (DCP). None of the
+three rejects any of the 15 records that must be accepted (the valid record, the 8 valid records and the 6
+records at a limit): the false-positive rate is 0 of 15 for each.
 
-The invalid records were constructed together with the rules, so the comparison shows that the rules work
-as specified, not how often such defects occur in practice. B0 and B1 are simple baselines and do not
-represent the state of the art. With a single valid record, no false-positive rate can be estimated.
-Execution times depend on the computer and are indicative only.
+The invalid records were constructed together with the rules. The valid and boundary records were specified
+from EN 197-1:2011 (Tables 1 and 3) and REACH Annex XVII, entry 47, and the expected outcome of each was fixed
+from these clauses before the validators were run. All records are synthetic, so the comparison shows that the
+rules work as specified, not how often such defects occur in practice, and the rates apply to these 43 records
+only. B0 and B1 are simple baselines and do not represent the state of the art. Execution times depend on the
+computer and are indicative only.
 
 ## Verification performed for this release
 
@@ -129,7 +139,7 @@ Execution times depend on the computer and are indicative only.
   rules themselves were not changed.
 * `api/dcp-asyncapi.yaml` parses without errors with the official AsyncAPI parser (@asyncapi/parser 3).
 * `schema/dcp-batch.schema.json` is valid against the JSON Schema draft-07 meta-schema.
-* All 21 tests pass (3 of them need `rdflib` and `PyYAML` and are skipped without them); both QR codes
+* All 23 tests pass (3 of them need `rdflib` and `PyYAML` and are skipped without them); both QR codes
   were decoded back to their content with OpenCV.
 
 ## Attribution

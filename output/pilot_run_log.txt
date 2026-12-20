@@ -55,6 +55,32 @@ Python 3.13.18, jsonschema 4.26.0, qrcode 8.2
   REJECTED  invalid/22-cem-v-slag-share-too-low.json  (expected: CEM V/A with blast-furnace slag at 10.5 % of the main and minor constituents (18-30 % required, EN 197-1, Table 1)) -> as expected
             - composition.constituents: S is 10.5 % of the main and minor constituents; CEM V/A requires 18-30 % (EN 197-1, Table 1)
             - composition.constituents: P/Q/V is 39.5 % of the main and minor constituents; CEM V/A requires 18-30 % (EN 197-1, Table 1)
+  ACCEPTED  valid/V01-cem-i-52.5r.json  (expected: accepted; EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)) -> as expected
+  ACCEPTED  valid/V02-cem-ii-a-l-42.5r.json  (expected: accepted; EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)) -> as expected
+  ACCEPTED  valid/V03-cem-ii-b-s-42.5n.json  (expected: accepted; EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)) -> as expected
+  ACCEPTED  valid/V04-cem-ii-a-m-42.5n.json  (expected: accepted; EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)) -> as expected
+  ACCEPTED  valid/V05-cem-iii-a-42.5n.json  (expected: accepted; EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)) -> as expected
+  ACCEPTED  valid/V06-cem-iii-b-32.5l.json  (expected: accepted; EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)) -> as expected
+  ACCEPTED  valid/V07-cem-iv-a-32.5r.json  (expected: accepted; EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)) -> as expected
+  ACCEPTED  valid/V08-cem-v-a-32.5n.json  (expected: accepted; EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)) -> as expected
+  ACCEPTED  boundary/B01-chromium-vi-at-limit.json  (expected: accepted; REACH Annex XVII, entry 47: not more than 2 mg/kg) -> as expected
+  REJECTED  boundary/B02-chromium-vi-above-limit.json  (expected: rejected; REACH Annex XVII, entry 47: not more than 2 mg/kg) -> as expected
+            - safety.solubleChromiumVI: 2.1 is greater than the maximum of 2
+  ACCEPTED  boundary/B03-clinker-at-lower-limit.json  (expected: accepted; EN 197-1:2011, Table 1: clinker 80-94 % in CEM II/A-L) -> as expected
+  REJECTED  boundary/B04-clinker-below-lower-limit.json  (expected: rejected; EN 197-1:2011, Table 1: clinker 80-94 % in CEM II/A-L) -> as expected
+            - composition.clinkerRatio: 79.0 is less than the minimum of 80
+  ACCEPTED  boundary/B05-28day-strength-at-upper-limit.json  (expected: accepted; EN 197-1:2011, Table 3: 28-day strength 42.5-62.5 MPa for class 42.5) -> as expected
+  REJECTED  boundary/B06-28day-strength-above-upper-limit.json  (expected: rejected; EN 197-1:2011, Table 3: 28-day strength 42.5-62.5 MPa for class 42.5) -> as expected
+            - strength.standardStrength28Days: 62.6 is greater than the maximum of 62.5
+  ACCEPTED  boundary/B07-early-strength-at-lower-limit.json  (expected: accepted; EN 197-1:2011, Table 3: 2-day strength at least 10.0 MPa for class 42.5N) -> as expected
+  REJECTED  boundary/B08-early-strength-below-lower-limit.json  (expected: rejected; EN 197-1:2011, Table 3: 2-day strength at least 10.0 MPa for class 42.5N) -> as expected
+            - strength.earlyStrength.value: 9.9 is less than the minimum of 10.0
+  ACCEPTED  boundary/B09-minor-constituents-at-limit.json  (expected: accepted; EN 197-1:2011, Table 1: minor additional constituents 0-5 %) -> as expected
+  REJECTED  boundary/B10-minor-constituents-above-limit.json  (expected: rejected; EN 197-1:2011, Table 1: minor additional constituents 0-5 %) -> as expected
+            - composition.constituents: minor additional constituents are 6.0 % of the main and minor constituents; maximum 5 % (EN 197-1, Table 1)
+  ACCEPTED  boundary/B11-silica-fume-at-limit.json  (expected: accepted; EN 197-1:2011, Table 1, footnote b: silica fume at most 10 %) -> as expected
+  REJECTED  boundary/B12-silica-fume-above-limit.json  (expected: rejected; EN 197-1:2011, Table 1, footnote b: silica fume at most 10 %) -> as expected
+            - composition.constituents: D is 11.0 % of the main and minor constituents; CEM IV/A requires 0-10 % (EN 197-1, Table 1)
 
 [2] The cement passport of the accepted synthetic batch
   CEMENT PASSPORT (synthetic example)

@@ -1,0 +1,108 @@
+{
+  "valid/V01-cem-i-52.5r.json": {
+    "description": "CEM I 52.5R: clinker 97 %, minor additional constituent LL 3 %; 2-day 32.0 MPa, 28-day 64.0 MPa",
+    "clause": "EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)",
+    "expectedOutcome": "accept"
+  },
+  "valid/V02-cem-ii-a-l-42.5r.json": {
+    "description": "CEM II/A-L 42.5R: clinker 85 %, L 13 %, minor V 2 %; 2-day 24.0 MPa, 28-day 53.0 MPa",
+    "clause": "EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)",
+    "expectedOutcome": "accept"
+  },
+  "valid/V03-cem-ii-b-s-42.5n.json": {
+    "description": "CEM II/B-S 42.5N: clinker 70 %, S 28 %, minor LL 2 %; 2-day 17.0 MPa, 28-day 50.0 MPa",
+    "clause": "EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)",
+    "expectedOutcome": "accept"
+  },
+  "valid/V04-cem-ii-a-m-42.5n.json": {
+    "description": "CEM II/A-M 42.5N: clinker 84 %, S 8 % and LL 7 %, minor V 1 %; 2-day 16.0 MPa, 28-day 49.0 MPa",
+    "clause": "EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)",
+    "expectedOutcome": "accept"
+  },
+  "valid/V05-cem-iii-a-42.5n.json": {
+    "description": "CEM III/A 42.5N: clinker 50 %, S 48 %, minor LL 2 %; 2-day 13.0 MPa, 28-day 48.0 MPa",
+    "clause": "EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)",
+    "expectedOutcome": "accept"
+  },
+  "valid/V06-cem-iii-b-32.5l.json": {
+    "description": "CEM III/B 32.5L: clinker 27 %, S 72 %, minor LL 1 %; 7-day 14.0 MPa, 28-day 40.0 MPa",
+    "clause": "EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)",
+    "expectedOutcome": "accept"
+  },
+  "valid/V07-cem-iv-a-32.5r.json": {
+    "description": "CEM IV/A 32.5R: clinker 75 %, V 18 % and D 5 %, minor LL 2 %; 2-day 12.0 MPa, 28-day 42.0 MPa",
+    "clause": "EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)",
+    "expectedOutcome": "accept"
+  },
+  "valid/V08-cem-v-a-32.5n.json": {
+    "description": "CEM V/A 32.5N: clinker 50 %, S 24 % and V 24 %, minor LL 2 %; 7-day 20.0 MPa, 28-day 42.0 MPa",
+    "clause": "EN 197-1:2011, Tables 1 and 3; REACH Annex XVII, entry 47 (every value inside the limits)",
+    "expectedOutcome": "accept"
+  },
+  "boundary/B01-chromium-vi-at-limit.json": {
+    "description": "Water-soluble chromium VI of 2.0 mg/kg (CEM II/B-V 42.5N)",
+    "clause": "REACH Annex XVII, entry 47: not more than 2 mg/kg",
+    "expectedOutcome": "accept"
+  },
+  "boundary/B02-chromium-vi-above-limit.json": {
+    "description": "Water-soluble chromium VI of 2.1 mg/kg (CEM II/B-V 42.5N)",
+    "clause": "REACH Annex XVII, entry 47: not more than 2 mg/kg",
+    "expectedOutcome": "reject",
+    "expectedErrorLocation": "safety.solubleChromiumVI"
+  },
+  "boundary/B03-clinker-at-lower-limit.json": {
+    "description": "CEM II/A-L 42.5N with clinker 80 %, L 18 %, minor V 2 %",
+    "clause": "EN 197-1:2011, Table 1: clinker 80-94 % in CEM II/A-L",
+    "expectedOutcome": "accept"
+  },
+  "boundary/B04-clinker-below-lower-limit.json": {
+    "description": "CEM II/A-L 42.5N with clinker 79 %, L 19 %, minor V 2 %",
+    "clause": "EN 197-1:2011, Table 1: clinker 80-94 % in CEM II/A-L",
+    "expectedOutcome": "reject",
+    "expectedErrorLocation": "composition.clinkerRatio"
+  },
+  "boundary/B05-28day-strength-at-upper-limit.json": {
+    "description": "28-day strength of 62.5 MPa, class 42.5N (CEM II/B-V)",
+    "clause": "EN 197-1:2011, Table 3: 28-day strength 42.5-62.5 MPa for class 42.5",
+    "expectedOutcome": "accept"
+  },
+  "boundary/B06-28day-strength-above-upper-limit.json": {
+    "description": "28-day strength of 62.6 MPa, class 42.5N (CEM II/B-V)",
+    "clause": "EN 197-1:2011, Table 3: 28-day strength 42.5-62.5 MPa for class 42.5",
+    "expectedOutcome": "reject",
+    "expectedErrorLocation": "strength.standardStrength28Days"
+  },
+  "boundary/B07-early-strength-at-lower-limit.json": {
+    "description": "2-day strength of 10.0 MPa, class 42.5N (CEM II/B-V)",
+    "clause": "EN 197-1:2011, Table 3: 2-day strength at least 10.0 MPa for class 42.5N",
+    "expectedOutcome": "accept"
+  },
+  "boundary/B08-early-strength-below-lower-limit.json": {
+    "description": "2-day strength of 9.9 MPa, class 42.5N (CEM II/B-V)",
+    "clause": "EN 197-1:2011, Table 3: 2-day strength at least 10.0 MPa for class 42.5N",
+    "expectedOutcome": "reject",
+    "expectedErrorLocation": "strength.earlyStrength.value"
+  },
+  "boundary/B09-minor-constituents-at-limit.json": {
+    "description": "CEM II/A-V 42.5N with clinker 85 %, V 10 %, minor LL 5 %",
+    "clause": "EN 197-1:2011, Table 1: minor additional constituents 0-5 %",
+    "expectedOutcome": "accept"
+  },
+  "boundary/B10-minor-constituents-above-limit.json": {
+    "description": "CEM II/A-V 42.5N with clinker 85 %, V 9 %, minor LL 6 %",
+    "clause": "EN 197-1:2011, Table 1: minor additional constituents 0-5 %",
+    "expectedOutcome": "reject",
+    "expectedErrorLocation": "composition.constituents"
+  },
+  "boundary/B11-silica-fume-at-limit.json": {
+    "description": "CEM IV/A 42.5N with clinker 75 %, D 10 %, V 15 %",
+    "clause": "EN 197-1:2011, Table 1, footnote b: silica fume at most 10 %",
+    "expectedOutcome": "accept"
+  },
+  "boundary/B12-silica-fume-above-limit.json": {
+    "description": "CEM IV/A 42.5N with clinker 75 %, D 11 %, V 14 %",
+    "clause": "EN 197-1:2011, Table 1, footnote b: silica fume at most 10 %",
+    "expectedOutcome": "reject",
+    "expectedErrorLocation": "composition.constituents"
+  }
+}

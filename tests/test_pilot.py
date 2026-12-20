@@ -38,6 +38,27 @@ class SchemaTests(unittest.TestCase):
                 self.assertTrue(problems, f"{name} was accepted")
                 self.assertIn(exp["expectedErrorLocation"], [loc for loc, _ in problems])
 
+    def test_specified_valid_and_at_limit_records_are_accepted(self):
+        specified = load(ROOT / "examples" / "expected_outcomes_valid_boundary.json")
+        files = sorted(f"{p.parent.name}/{p.name}" for folder in ("valid", "boundary")
+                       for p in (ROOT / "examples" / folder).glob("*.json"))
+        self.assertEqual(files, sorted(specified))
+        accept = [name for name, exp in specified.items() if exp["expectedOutcome"] == "accept"]
+        self.assertEqual(len(accept), 14)
+        for name in accept:
+            with self.subTest(record=name):
+                self.assertEqual(validate_record(load(ROOT / "examples" / name), self.schema), [])
+
+    def test_records_beyond_a_limit_are_rejected_at_the_expected_location(self):
+        specified = load(ROOT / "examples" / "expected_outcomes_valid_boundary.json")
+        reject = {name: exp for name, exp in specified.items() if exp["expectedOutcome"] == "reject"}
+        self.assertEqual(len(reject), 6)
+        for name, exp in reject.items():
+            with self.subTest(record=name):
+                problems = validate_record(load(ROOT / "examples" / name), self.schema)
+                self.assertTrue(problems, f"{name} was accepted")
+                self.assertIn(exp["expectedErrorLocation"], [loc for loc, _ in problems])
+
     def test_en197_composition_rules(self):
         base = load(ROOT / "examples" / "batch-valid.json")
 

@@ -1,8 +1,9 @@
 """Run the complete illustrative pilot and write a log to output/pilot_run_log.txt.
 
-Steps: (1) schema validation of the synthetic valid record and of the synthetic invalid
-records, (2) the resulting cement passport, (3) QR codes and the HTML passport page,
-(4) role-dependent views, (5) offline simulation of the MQTT-based A3 update.
+Steps: (1) schema validation of the synthetic valid record, of the synthetic invalid records
+and of the valid and boundary records specified from EN 197-1 and REACH, (2) the resulting
+cement passport, (3) QR codes and the HTML passport page, (4) role-dependent views,
+(5) offline simulation of the MQTT-based A3 update.
 All data are synthetic.
 
 Usage:
@@ -49,6 +50,20 @@ def run():
         ok &= bool(probs) and hit
         print(f"  {'REJECTED' if probs else 'ACCEPTED'}  invalid/{name}  "
               f"(expected: {exp['expectedRejectionReason']}) -> {'as expected' if probs and hit else 'UNEXPECTED'}")
+        for loc, msg in probs:
+            print(f"            - {loc}: {msg}")
+    specified = json.loads((ROOT / "examples" / "expected_outcomes_valid_boundary.json").read_text(encoding="utf-8"))
+    for name, exp in specified.items():
+        rec = json.loads((ROOT / "examples" / name).read_text(encoding="utf-8"))
+        probs = validate_record(rec, schema)
+        if exp["expectedOutcome"] == "accept":
+            good = not probs
+        else:
+            good = bool(probs) and any(loc == exp["expectedErrorLocation"] for loc, _ in probs)
+        ok &= good
+        print(f"  {'REJECTED' if probs else 'ACCEPTED'}  {name}  (expected: "
+              f"{'accepted' if exp['expectedOutcome'] == 'accept' else 'rejected'}; {exp['clause']}) -> "
+              f"{'as expected' if good else 'UNEXPECTED'}")
         for loc, msg in probs:
             print(f"            - {loc}: {msg}")
 
